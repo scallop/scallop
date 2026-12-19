@@ -19,7 +19,7 @@ lazy val commonSettings = Seq(
       val libraryDependenciesString: String = {
         val io = scala.io.Source.fromFile("README.md")
         try {
-          io.getLines.filter(_.contains("libraryDependencies")).mkString
+          io.getLines().filter(_.contains("libraryDependencies")).mkString
         } finally {
           io.close()
         }
@@ -49,12 +49,12 @@ lazy val commonSettings = Seq(
     }
   },
   licenses := Seq(
-    "MIT License" -> url("http://www.opensource.org/licenses/mit-license.php")
+    "MIT License" -> uri("http://www.opensource.org/licenses/mit-license.php")
   ),
-  homepage := Some(url("https://github.com/scallop/scallop")),
+  homepage := Some(uri("https://github.com/scallop/scallop")),
   scmInfo := Some(
     ScmInfo(
-      browseUrl = url("http://github.com/scallop/scallop"),
+      browseUrl = uri("http://github.com/scallop/scallop"),
       connection = "scm:git:git@github.com:scallop/scallop.git"
     )
   ),
@@ -105,7 +105,7 @@ lazy val scallop =
     crossScalaVersions  := scalaVersionsJVM,
     scalaVersion        := scalaVersionsJVM.head,
     libraryDependencies ++= Seq(
-      "org.scalatest" %%% "scalatest" % scalaTestVersion % Test
+      "org.scalatest" %% "scalatest" % scalaTestVersion % Test
     ),
     // fix for paths to source files in scaladoc
     Compile / doc := {
@@ -117,14 +117,15 @@ lazy val scallop =
   .nativeSettings(
     crossScalaVersions := scalaVersionsSN,
     scalaVersion       := scalaVersionsSN.head,
+    evictionErrorLevel := Level.Warn,
     libraryDependencies ++= Seq(
-      "org.scalatest" %%% "scalatest" % scalaTestVersion % Test
+      "org.scalatest" %% "scalatest" % scalaTestVersion % Test
     ),
   )
   .jsSettings(
     crossScalaVersions := scalaVersionsJS,
     scalaVersion       := scalaVersionsJS.head,
     libraryDependencies ++= Seq(
-      "org.scalatest" %%% "scalatest" % scalaTestVersion % Test
+      "org.scalatest" %% "scalatest" % scalaTestVersion % Test
     ),
   )
